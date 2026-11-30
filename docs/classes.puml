@@ -1,0 +1,57 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Ingresso {
+    - id: String
+    - participanteNome: String
+    - participanteCpf: String
+    + {abstract} calcularPreco(): BigDecimal
+    + {abstract} permiteEntradaAntecipada(): boolean
+    + {abstract} getModalidade(): Modalidade
+    + getJustificativa(): String
+}
+class Inteira
+class MeiaEntrada {
+    - justificativa: String
+}
+class VIP
+class Promocional
+
+class Evento {
+    - id: String
+    - titulo: String
+    - descricao: String
+    - data: LocalDate
+    - horarioInicio: LocalTime
+    - local: String
+    - capacidade: int
+    - precoBase: BigDecimal
+    + isPassado(): boolean
+}
+class ModalidadeEvento {
+    - descontoPromocionalPercentual: int
+    - limitePromocional: int
+}
+class Venda {
+    - id: String
+    - comprador: String
+    - dataHora: LocalDateTime
+    + adicionarIngresso(ingresso: Ingresso): void
+    + calcularValorTotal(): BigDecimal
+}
+interface ServicoEventos
+class GerenciadorEventos
+
+Ingresso <|-- Inteira
+Ingresso <|-- MeiaEntrada
+Ingresso <|-- VIP
+Ingresso <|-- Promocional
+
+Evento *-- "1" ModalidadeEvento
+Venda "1" *-- "1..*" Ingresso
+Venda "*" --> "1" Evento
+Ingresso "*" --> "1" Evento
+ServicoEventos <|.. GerenciadorEventos
+GerenciadorEventos o-- Evento
+GerenciadorEventos o-- Venda
+@enduml

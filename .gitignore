@@ -1,0 +1,26 @@
+# build
+target/
+node_modules/
+# gerados pelo Vaadin
+src/main/frontend/generated/
+src/main/bundles/
+src/main/frontend/index.html
+package.json
+package-lock.json
+tsconfig.json
+types.d.ts
+vite.config.ts
+vite.generated.ts
+# IDEs e sistema
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+# material original do professor (fica so no seu computador)
+/*.zip
+/*.pdf
+/poo_eventos_base/
+/poo_tf_leitura/
