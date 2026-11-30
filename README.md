@@ -26,7 +26,3 @@ Os dados iniciais são carregados dos arquivos CSV da pasta `dados/`. As altera�
 - **Valores monetários:** usam `BigDecimal`.
 
 O diagrama de classes está em `docs/classes.puml`.
-
-## Esclarecimentos de requisitos
-
-Nenhum esclarecimento registrado até o momento.
