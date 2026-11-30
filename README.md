@@ -6,26 +6,23 @@ Trabalho de Programação Orientada a Objetos (Java + Vaadin).
 
 Requisitos: JDK 21 ou superior e Maven 3.9+ (ou o Maven da IDE). Na primeira vez é preciso internet.
 
-    mvn spring-boot:run
+    mvn jetty:run
 
 Abra http://localhost:8080. Execute a partir da raiz do projeto (os CSV ficam em `dados/`).
-
-- Perfil `mock` (padrão): telas com dados falsos.
-- Perfil `real`: usa o backend. `mvn spring-boot:run -Dspring-boot.run.profiles=real`
 
 ## Estrutura e responsáveis
 
 | Pasta (em `src/main/java/br/pucrs/poo/`) | Conteúdo | Responsável |
 |---|---|---|
-| `ui/` | telas Vaadin e mock | Frontend |
+| `ui/` | telas Vaadin | Frontend |
 | `modelo/` | Evento, Venda, Ingresso e subclasses | Backend |
 | `servico/` | GerenciadorEventos (regras e consultas) | Backend |
 | `dados/` | leitura e carga dos CSV | Backend |
 | `contrato/` | interface `ServicoEventos` e DTOs | **Os dois, combinando antes** |
 
-`pom.xml`, `application.properties`, `Application.java` e este README também são compartilhados.
+`pom.xml` e este README também são compartilhados.
 
-Regra principal: a `ui/` só importa `contrato/`. O backend nunca importa `ui/`.
+Regra principal: a `ui/` usa os tipos de `contrato/` e obtém o serviço com `GerenciadorEventos.getInstance()`. O backend nunca importa `ui/`.
 Regras de negócio ficam no backend; a tela só mostra a mensagem da `RegraNegocioException`.
 
 ## Fluxo no Git
@@ -42,16 +39,9 @@ Cada tarefa em uma branch curta, a partir da `main` atualizada:
 
 Depois abra um Pull Request no GitHub e faça o merge. Faça isso com frequência.
 
-## Pendências do frontend
-
-- [ ] Detalhes do evento; futuros e realizados
-- [ ] Cadastro de evento
-- [ ] Registro de venda com vários ingressos e mensagem de erro
-- [ ] Vendas, ingressos e disponibilidade
-- [ ] Relatórios (ao menos 4 consultas, incluindo entrada antecipada)
-
 ## Decisões de modelagem
 
+- Sem Spring: Vaadin executado no Jetty; `GerenciadorEventos` é um singleton.
 - `Ingresso` é abstrata; cada subclasse implementa `calcularPreco()` e `permiteEntradaAntecipada()`.
 - Cada ingresso conhece seu evento, por isso `calcularPreco()` não precisa de parâmetros.
 - `Evento` tem uma `ModalidadeEvento` com o desconto e o limite promocional.

@@ -5,9 +5,6 @@ import br.pucrs.poo.dados.LeitorDadosCsv;
 import br.pucrs.poo.dados.LeitorDadosCsv.IngressoCsv;
 import br.pucrs.poo.dados.LeitorDadosCsv.ModalidadeEventoCsv;
 import br.pucrs.poo.modelo.*;
-import org.springframework.context.annotation.Profile;
-import org.springframework.stereotype.Service;
-
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.math.BigDecimal;
@@ -21,10 +18,8 @@ import java.util.stream.Stream;
 
 /**
  * Regras de negocio e consultas. Os dados ficam somente em memoria.
- * O Spring cria uma unica instancia desta classe.
+ * Singleton: existe uma unica instancia, compartilhada por todas as telas.
  */
-@Service
-@Profile("real")
 public class GerenciadorEventos implements ServicoEventos {
 
     /** LinkedHashMap: impede ids repetidos e mantem a ordem de cadastro. */
@@ -33,7 +28,17 @@ public class GerenciadorEventos implements ServicoEventos {
     private int ultimaVenda;
     private int ultimoIngresso;
 
-    public GerenciadorEventos() {
+    private static GerenciadorEventos instance;
+
+    /** Na primeira chamada cria a instancia e carrega os CSV. */
+    public static synchronized GerenciadorEventos getInstance() {
+        if (instance == null) {
+            instance = new GerenciadorEventos();
+        }
+        return instance;
+    }
+
+    private GerenciadorEventos() {
         carregarDadosIniciais(Path.of("dados"));
     }
 
